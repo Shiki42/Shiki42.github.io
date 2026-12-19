@@ -2,12 +2,8 @@ const root = document.documentElement;
 const header = document.querySelector('.site-header');
 const navigation = document.querySelector('#navigation');
 const menuToggle = document.querySelector('.menu-toggle');
-const motionToggle = document.querySelector('.motion-toggle');
-const motionLabel = document.querySelector('.motion-label');
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 const mobileNavigation = window.matchMedia('(max-width: 760px)');
-let userPaused = false;
-let scrollFrame = null;
 
 function closeMenu() {
   header.classList.remove('menu-open');
@@ -63,54 +59,14 @@ document.addEventListener('focusin', (event) => {
   }
 });
 
-function motionIsPaused() {
-  return userPaused || reducedMotion.matches;
+function showAllPending() {
+  revealObserver.disconnect();
+  document.querySelectorAll('.is-pending').forEach((element) => element.classList.remove('is-pending'));
 }
 
-function updateParallax() {
-  scrollFrame = null;
-  if (motionIsPaused() || document.hidden) return;
-  const offset = Math.min(Math.max(window.scrollY, 0) * 0.018, 16);
-  root.style.setProperty('--parallax-y', `${offset.toFixed(2)}px`);
-}
-
-function queueParallax() {
-  if (scrollFrame !== null || motionIsPaused() || document.hidden) return;
-  scrollFrame = window.requestAnimationFrame(updateParallax);
-}
-
-function syncMotion() {
-  const paused = motionIsPaused();
-  root.dataset.motion = paused ? 'paused' : 'running';
-  motionToggle.setAttribute('aria-pressed', String(paused));
-  motionToggle.disabled = reducedMotion.matches;
-  motionLabel.textContent = reducedMotion.matches ? 'Motion reduced' : userPaused ? 'Resume atmosphere' : 'Pause atmosphere';
-
-  if (paused) {
-    if (scrollFrame !== null) window.cancelAnimationFrame(scrollFrame);
-    scrollFrame = null;
-    revealObserver.disconnect();
-    document.querySelectorAll('.is-pending').forEach((element) => element.classList.remove('is-pending'));
-  } else {
-    queueParallax();
-  }
-}
-
-motionToggle.addEventListener('click', () => {
-  userPaused = !userPaused;
-  syncMotion();
-});
-
-reducedMotion.addEventListener('change', syncMotion);
-
-window.addEventListener('scroll', queueParallax, { passive: true });
-document.addEventListener('visibilitychange', () => {
-  root.dataset.pageVisible = String(!document.hidden);
-  if (!document.hidden) queueParallax();
+reducedMotion.addEventListener('change', () => {
+  if (reducedMotion.matches) showAllPending();
 });
 
 menuToggle.hidden = false;
-motionToggle.hidden = false;
-root.dataset.pageVisible = String(!document.hidden);
 root.classList.add('js');
-syncMotion();

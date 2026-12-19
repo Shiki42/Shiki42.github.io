@@ -33,13 +33,6 @@
   --gutter: clamp(1.5rem, 5.6vw, 7rem);
   --content-width: 80rem;
   --grain-opacity: 0.025;
-  --fog-opacity-far: 0.80;
-  --fog-opacity-middle: 0.70;
-  --fog-opacity-near: 0.60;
-  --fog-duration-far: 610s;
-  --fog-duration-middle: 590s;
-  --fog-duration-near: 575s;
-  --parallax-y: 0px;
   --reveal-duration: 1000ms;
   --reveal-distance: 12px;
   --ease-quiet: cubic-bezier(0.22, 0.61, 0.36, 1);
@@ -258,8 +251,7 @@ img {
 
 .atmosphere,
 .landscape,
-.light-diffusion,
-.fog-field {
+.light-diffusion {
   position: absolute;
   inset: 0;
   pointer-events: none;
@@ -280,77 +272,11 @@ img {
   height: 100%;
   object-fit: cover;
   object-position: 50% 54%;
-  transform: translate3d(0, var(--parallax-y), 0) scale(1.035);
 }
 
 .light-diffusion {
   z-index: 1;
   background: linear-gradient(90deg, color-mix(in srgb, var(--paper) 82%, transparent), color-mix(in srgb, var(--paper) 78%, transparent) 62%, color-mix(in srgb, var(--paper) 73%, transparent)), linear-gradient(180deg, color-mix(in srgb, var(--paper) 12%, transparent), transparent 55%);
-}
-
-.fog-field {
-  z-index: 2;
-  transform: translate3d(0, calc(var(--parallax-y) * -0.35), 0);
-}
-
-.fog {
-  position: absolute;
-  inset: -8% -30%;
-  will-change: transform;
-  animation-name: drift-right;
-  animation-timing-function: linear;
-  animation-iteration-count: infinite;
-  animation-direction: normal;
-}
-
-.fog::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background-position: center;
-  background-repeat: no-repeat;
-  background-size: 100% 100%;
-  transform-origin: center;
-  will-change: transform, opacity;
-  animation-name: fog-evolve;
-  animation-timing-function: ease-in-out;
-  animation-iteration-count: infinite;
-}
-
-.fog-far {
-  opacity: var(--fog-opacity-far);
-  animation-duration: var(--fog-duration-far);
-  animation-delay: -150s;
-}
-
-.fog-far::before {
-  background-image: url("../img/fog-far.webp");
-  animation-duration: 110s;
-  animation-delay: -25s;
-}
-
-.fog-middle {
-  opacity: var(--fog-opacity-middle);
-  animation-duration: var(--fog-duration-middle);
-  animation-delay: -300s;
-}
-
-.fog-middle::before {
-  background-image: url("../img/fog-middle.webp");
-  animation-duration: 145s;
-  animation-delay: -90s;
-}
-
-.fog-near {
-  opacity: var(--fog-opacity-near);
-  animation-duration: var(--fog-duration-near);
-  animation-delay: -420s;
-}
-
-.fog-near::before {
-  background-image: url("../img/fog-near.webp");
-  animation-duration: 175s;
-  animation-delay: -140s;
 }
 
 .introduction {
@@ -434,37 +360,6 @@ img {
   color: var(--button-text);
   background: var(--forest);
   border-color: var(--forest);
-}
-
-.motion-toggle {
-  position: fixed;
-  z-index: 30;
-  bottom: 1rem;
-  right: var(--gutter);
-  display: inline-flex;
-  min-height: 44px;
-  align-items: center;
-  gap: 0.8rem;
-  color: var(--pine);
-  font-size: 0.8125rem;
-  line-height: 1.5;
-  text-decoration: none;
-  padding: 0.5rem 0.85rem;
-  border: 1px solid color-mix(in srgb, var(--sage) 20%, transparent);
-  background: color-mix(in srgb, var(--paper) 95%, transparent);
-}
-
-.motion-symbol {
-  width: 9px;
-  height: 10px;
-  border-left: 1px solid currentColor;
-  border-right: 1px solid currentColor;
-}
-
-.motion-toggle[aria-pressed="true"] .motion-symbol {
-  width: 9px;
-  height: 9px;
-  border: 1px solid currentColor;
 }
 
 .section {
@@ -882,37 +777,6 @@ cite {
   transform: translateY(var(--reveal-distance));
 }
 
-html[data-motion="paused"] .fog,
-html[data-motion="paused"] .fog::before,
-html[data-page-visible="false"] .fog,
-html[data-page-visible="false"] .fog::before {
-  animation-play-state: paused;
-}
-
-@keyframes drift-right {
-  from { transform: translate3d(-100%, 0, 0); }
-  to { transform: translate3d(100%, 0, 0); }
-}
-
-@keyframes fog-evolve {
-  0%, 100% {
-    opacity: 0.12;
-    transform: scale(0.88, 0.8) skewX(-4deg);
-  }
-  22% {
-    opacity: 0.55;
-    transform: scale(0.94, 1.02) skewX(2deg);
-  }
-  52% {
-    opacity: 1;
-    transform: scale(1.04, 1.12) skewX(5deg);
-  }
-  76% {
-    opacity: 0.3;
-    transform: scale(1.13, 0.92) skewX(-2deg);
-  }
-}
-
 @media (max-width: 1000px) {
   .intro-layout {
     gap: 1.5rem;
@@ -933,14 +797,7 @@ html[data-page-visible="false"] .fog::before {
 @media (max-width: 760px) {
   :root {
     --gutter: 1.5rem;
-    --fog-duration-far: 915s;
-    --fog-duration-middle: 885s;
-    --fog-duration-near: 862.5s;
   }
-
-  .fog-far::before { background-image: url("../img/fog-far-mobile.webp"); }
-  .fog-middle::before { background-image: url("../img/fog-middle-mobile.webp"); }
-  .fog-near::before { background-image: url("../img/fog-near-mobile.webp"); }
 
   .site-header {
     padding-top: 1.25rem;
@@ -1002,11 +859,6 @@ html[data-page-visible="false"] .fog::before {
 
   .landscape img {
     object-position: 59% center;
-  }
-
-  .motion-toggle {
-    font-size: 0.75rem;
-    gap: 0.5rem;
   }
 
   .section {
@@ -1101,14 +953,6 @@ html[data-page-visible="false"] .fog::before {
     scroll-behavior: auto;
   }
 
-  .fog,
-  .fog::before {
-    animation: none;
-    will-change: auto;
-  }
-
-  .landscape img,
-  .fog-field,
   .reveal,
   .js .reveal.is-pending {
     transform: none;
