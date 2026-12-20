@@ -12,7 +12,7 @@ Open `http://127.0.0.1:4173`.
 
 ## Edit
 
-- `index.html`: quotation, biography, research questions, two selected publications, two open-source projects, three additional publications, news, and contact details.
+- `index.html`: quotation, biography, research directions, two selected publications, two open-source projects, three additional publications, news, and contact details.
 - `assets/css/site.css`: typography, responsive layout, and color, grain, and reveal variables in `:root`.
 - `assets/js/site.js`: mobile navigation and quiet one-time content reveals.
 - `assets/bibliography/publications.bib`: the five researcher publication entries.
